@@ -4,24 +4,29 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const faqs = [
   {
-    question: "What is Strava Round Up?",
+    question: "What is Year in Motion?",
     answer:
-      "Strava Round Up creates a polished snapshot of your recent Strava activities so you can stay motivated or share your highlights.",
+      "A free recap of your 2026 in sport, built from your Strava activities, for athletes who don't have a Strava subscription. It isn't made or endorsed by Strava.",
   },
   {
-    question: "How do I connect my Strava account?",
+    question: "What do you store?",
     answer:
-      "From the landing page, click the Connect with Strava button and grant permissions. We will handle the rest and take you to your personalized dashboard.",
+      "Nothing. There is no account and no database. When you connect, we read your 2026 activities once, revoke our Strava access straight away, and send the data only to your browser tab. Close or refresh the tab and it's gone.",
   },
   {
-    question: "Is my data safe?",
+    question: "What permission do you ask Strava for?",
     answer:
-      "We use a read-only OAuth connection to Strava, which means we never change your workouts and only pull the data needed to generate your roundup.",
+      "Read access to your profile and activities, including private ones, so your private workouts count towards your totals. We never change anything on Strava. You can also check strava.com/settings/apps at any time.",
+  },
+  {
+    question: "Why do I have to connect again after refreshing?",
+    answer:
+      "Because we've already given your Strava access back. That's the privacy trade-off, and reconnecting is one tap.",
   },
   {
     question: "Who can I contact for support?",
     answer:
-      "If you run into issues, send us a note at tejas.mahajan07.1@gmail.com with a brief description and screenshots so we can help quickly.",
+      "Send a note to tejas.mahajan07.1@gmail.com with a short description and a screenshot.",
   },
 ];
 

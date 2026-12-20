@@ -1,5 +1,5 @@
 {
-  "name": "client",
+  "name": "year-in-motion",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "@radix-ui/react-separator": "^1.1.7",
@@ -37,5 +38,8 @@
   },
   "overrides": {
     "vite": "npm:rolldown-vite@7.1.14"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
