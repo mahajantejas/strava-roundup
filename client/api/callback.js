@@ -7,6 +7,7 @@ import {
   credentials,
   deauthorize,
   encodeSession,
+  logStravaFailure,
   parseCookies,
   redirect,
   setCookie,
@@ -44,9 +45,13 @@ export async function GET(request) {
       }),
     });
     if (res.status === 429) return fail("busy");
-    if (!res.ok) return fail("exchange");
+    if (!res.ok) {
+      await logStravaFailure("oauth/token", res);
+      return fail("exchange");
+    }
     token = await res.json();
-  } catch {
+  } catch (err) {
+    console.error(`[callback] token exchange failed: ${err?.name}: ${err?.message}`);
     return fail("exchange");
   }
 

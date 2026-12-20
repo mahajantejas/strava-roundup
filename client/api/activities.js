@@ -9,6 +9,7 @@ import {
   json,
   parseCookies,
   trimActivity,
+  logStravaFailure,
   yearWindow,
 } from "./_lib/strava.js";
 
@@ -44,6 +45,7 @@ export async function POST(request) {
         break;
       }
       if (!res.ok) {
+        await logStravaFailure("athlete/activities", res);
         failure = { status: 502, error: "strava_error" };
         break;
       }
@@ -52,7 +54,9 @@ export async function POST(request) {
       collected.push(...batch);
       if (batch.length < PER_PAGE) break;
     }
-  } catch {
+  } catch (err) {
+    // Error name and message only: never the token or any athlete data.
+    console.error(`[activities] request failed: ${err?.name}: ${err?.message}`);
     failure = { status: 502, error: "strava_error" };
   } finally {
     await deauthorize(session.token);

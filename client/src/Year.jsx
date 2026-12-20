@@ -14,6 +14,10 @@ const ERROR_COPY = {
     title: "Lots of athletes right now",
     body: "Strava limits how often we can ask for data. Please try again in about 15 minutes.",
   },
+  server_error: {
+    title: "Something broke on our side",
+    body: "Sorry, that's our bug, not yours. Please try again in a minute.",
+  },
   strava_error: {
     title: "Strava didn't answer",
     body: "Something went wrong on Strava's side. Please try again in a minute.",
@@ -33,11 +37,12 @@ export default function Year() {
     fetch("/api/activities", { method: "POST", credentials: "same-origin" })
       .then(async (res) => {
         const body = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(body.error || "strava_error");
+        if (!res.ok) throw new Error(body.error || `server_${res.status}`);
         setState({ status: "ready", data: body });
       })
       .catch((err) => {
-        setState({ status: "error", error: ERROR_COPY[err.message] ? err.message : "strava_error" });
+        const known = ERROR_COPY[err.message];
+        setState({ status: "error", error: known ? err.message : "server_error", detail: err.message });
       });
   }, []);
 
@@ -66,6 +71,7 @@ export default function Year() {
       <Shell>
         <h1 className="text-3xl font-black">{copy.title}</h1>
         <p className="mt-4 text-neutral-300">{copy.body}</p>
+        <p className="mt-2 text-xs text-neutral-600">Error code: {state.detail}</p>
         <a href="/api/login" className="mt-8 inline-block rounded-full bg-white px-6 py-3 font-bold text-black">
           Connect again
         </a>
