@@ -101,6 +101,22 @@ export async function deauthorize(accessToken) {
   }
 }
 
+/**
+ * Log why Strava refused a request, for debugging in Vercel's logs.
+ * Strava error bodies look like {"message":"…","errors":[{resource,field,code}]}
+ * and contain no athlete data. Only those fields and the status are logged.
+ */
+export async function logStravaFailure(endpoint, res) {
+  let detail = "";
+  try {
+    const body = await res.json();
+    detail = JSON.stringify({ message: body?.message, errors: body?.errors });
+  } catch {
+    detail = "(non-JSON body)";
+  }
+  console.error(`[strava] ${endpoint} → HTTP ${res.status} ${detail}`);
+}
+
 // Only the fields the slides need are sent to the browser.
 export function trimActivity(a) {
   return {
